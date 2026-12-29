@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Trip | TripMate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🌿 TripMate</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#destinations">Destinations</a>
+        <a href="index.html#packages">Packages</a>
+    </nav>
+</header>
+
+<section class="booking-section">
+
+    <h2>Book Your Dream Trip ✈️</h2>
+    <p>Fill in your travel details below.</p>
+
+    <form id="bookingForm">
+
+        <label>Full Name</label>
+        <input type="text" id="fullName" required>
+
+        <label>Email Address</label>
+        <input type="email" id="email" required>
+
+        <label>Phone Number</label>
+        <input type="tel" id="phone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number">
+
+        <label>Select Destination</label>
+        <select id="destination" required>
+            <option value="">Choose Destination</option>
+            <option value="Goa">Goa</option>
+            <option value="Manali">Manali</option>
+            <option value="Kerala">Kerala</option>
+            <option value="Coorg">Coorg</option>
+        </select>
+
+        <label>Travel Date</label>
+        <input type="date" id="travelDate" required>
+
+        <label>Number of Travellers</label>
+        <input type="number" id="travellers" min="1" max="20" required>
+
+        <label>Special Requests</label>
+        <textarea id="requests" placeholder="Any additional information..."></textarea>
+
+        <button type="submit">Submit Booking</button>
+
+    </form>
+
+    <p id="bookingMessage"></p>
+
+</section>
+
+<footer>
+    <p>© 2026 TripMate. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
