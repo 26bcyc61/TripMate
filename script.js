@@ -223,6 +223,29 @@ if (bookingList) {
                         "Travellers: " + booking.travellers;
 
                     card.append(title, name, date, travellers);
+                    const cancelButton = document.createElement("button");
+cancelButton.textContent = "Cancel Booking";
+
+cancelButton.addEventListener("click", async function() {
+
+    if (cancelButton.textContent === "Cancel Booking") {
+        cancelButton.textContent = "Click again to confirm";
+        return;
+    }
+
+    const response = await fetch(
+        "http://localhost:5000/api/bookings/" + booking._id,
+        { method: "DELETE" }
+    );
+
+    if (response.ok) {
+        loadBookings();
+    } else {
+        alert("Could not cancel booking.");
+    }
+});
+
+card.appendChild(cancelButton);
 
                     bookingList.appendChild(card);
 
