@@ -25,14 +25,17 @@ function searchDestinations() {
 
 }
 
-document.getElementById("searchInput")
-    .addEventListener("keydown", function(event) {
+const searchInput = document.getElementById("searchInput");
+
+if (searchInput) {
+    searchInput.addEventListener("keydown", function(event) {
 
         if (event.key === "Enter") {
             searchDestinations();
         }
 
     });
+}
     const destinations = {
     goa: {
         name: "Goa",
